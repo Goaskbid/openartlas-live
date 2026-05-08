@@ -1,0 +1,177 @@
+{
+  "policy": "Only import events that are source-backed and clearly free, public, or zero-priced. Keep official links. Drop items without date, venue, or source URL.",
+  "sources": [
+    {
+      "venueId": "zurich-opera-house",
+      "name": "Zurich Opera House",
+      "url": "https://www.opernhaus.ch/en/spielplan/opernhaus-fuer-alle/",
+      "type": "html",
+      "city": "Zurich",
+      "freeSignals": [
+        "free admission",
+        "kostenlos",
+        "Eintritt frei",
+        "free"
+      ],
+      "categories": [
+        "free-event",
+        "opera",
+        "music"
+      ],
+      "eventTitle": "Opernhaus für alle"
+    },
+    {
+      "venueId": "grossmunster-zurich-zurich",
+      "name": "Grossmünster Zürich",
+      "url": "https://grossmuenster.ch/-5/kalender~2759/",
+      "type": "html",
+      "city": "Zurich",
+      "freeSignals": [
+        "free of charge",
+        "Eintritt frei",
+        "kostenlos",
+        "free"
+      ],
+      "categories": [
+        "free-event",
+        "church",
+        "music"
+      ],
+      "eventTitle": "Grossmünster calendar and free church visit"
+    },
+    {
+      "venueId": "st-peter-zurich",
+      "name": "St. Peter Zürich",
+      "url": "https://www.st-peter-zh.ch/-5/kalender~2651/",
+      "type": "html",
+      "city": "Zurich",
+      "freeSignals": [
+        "Eintritt frei",
+        "kostenlos",
+        "free"
+      ],
+      "categories": [
+        "free-event",
+        "church",
+        "music"
+      ],
+      "eventTitle": "St. Peter culture and music calendar"
+    },
+    {
+      "venueId": "tonhalle-zurich",
+      "name": "Tonhalle Zürich",
+      "url": "https://tonhallezuerich.ch/en/home-tz/konzerte/kalender/",
+      "type": "html",
+      "city": "Zurich",
+      "freeSignals": [
+        "free",
+        "free admission",
+        "Eintritt frei",
+        "kostenlos"
+      ],
+      "categories": [
+        "free-event",
+        "concert-hall",
+        "music"
+      ],
+      "eventTitle": "Tonhalle free public formats"
+    },
+    {
+      "venueId": "berlin-philharmonie-berlin",
+      "name": "Berliner Philharmonie",
+      "url": "https://www.berliner-philharmoniker.de/en/concerts/lunch-concerts/",
+      "type": "html",
+      "city": "Berlin",
+      "freeSignals": [
+        "free admission",
+        "free",
+        "Eintritt frei",
+        "kostenlos"
+      ],
+      "categories": [
+        "free-event",
+        "concert-hall",
+        "music"
+      ],
+      "eventTitle": "Lunch concerts at the Philharmonie Berlin"
+    },
+    {
+      "venueId": "kennedy-center-millennium-stage-washington-dc",
+      "name": "Kennedy Center Millennium Stage",
+      "url": "https://www.kennedy-center.org/whats-on/millennium-stage/",
+      "type": "html",
+      "city": "Washington DC",
+      "freeSignals": [
+        "free series",
+        "free",
+        "free tickets",
+        "Free Tickets"
+      ],
+      "categories": [
+        "free-event",
+        "concert-hall",
+        "music",
+        "theatre"
+      ],
+      "eventTitle": "Millennium Stage free performances"
+    },
+    {
+      "venueId": "southbank-centre-public-areas-london",
+      "name": "Southbank Centre",
+      "url": "https://www.southbankcentre.co.uk/whats-on/?event-type=free",
+      "type": "html",
+      "city": "London",
+      "freeSignals": [
+        "free events",
+        "free exhibitions",
+        "free",
+        "event-type=free"
+      ],
+      "categories": [
+        "free-event",
+        "concert-hall",
+        "gallery",
+        "family"
+      ],
+      "eventTitle": "Southbank Centre free events"
+    },
+    {
+      "venueId": "bayerische-staatsoper-munich",
+      "name": "Bayerische Staatsoper Opera for All",
+      "url": "https://www.staatsoper.de/en/opera-for-all",
+      "type": "html",
+      "city": "Munich",
+      "freeSignals": [
+        "Entry free",
+        "free",
+        "Eintritt frei",
+        "no tickets required"
+      ],
+      "categories": [
+        "free-event",
+        "opera",
+        "music"
+      ],
+      "eventTitle": "Opera for All Munich"
+    },
+    {
+      "venueId": "st-james-piccadilly-london",
+      "name": "St James's Church Piccadilly",
+      "url": "https://www.sjp.org.uk/free-concerts/",
+      "type": "html",
+      "city": "London",
+      "freeSignals": [
+        "Free admission",
+        "free concerts",
+        "free",
+        "donations welcome"
+      ],
+      "categories": [
+        "free-event",
+        "church",
+        "music"
+      ],
+      "eventTitle": "St James's Piccadilly free concerts"
+    }
+  ]
+}

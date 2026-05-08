@@ -1,0 +1,31 @@
+{
+  "product": "openARTlas.com",
+  "version": "33.0.0",
+  "generatedAt": "2026-05-08T10:26:12.985Z",
+  "sourceRun": "local build",
+  "dataPath": "public/data/venues.generated.json",
+  "commit": "",
+  "counts": {
+    "venues": 19730,
+    "cities": 11273,
+    "countries": 226,
+    "images": 235,
+    "hours": 530,
+    "prices": 448,
+    "freeRules": 433,
+    "galleries": 397,
+    "artworkShelves": 279,
+    "freeEventVenues": 8,
+    "unescoSites": 1249,
+    "popularTags": 1400,
+    "contacts": 6789,
+    "socialLinks": 7,
+    "officialLinks": 6789,
+    "sourceLinks": 19626,
+    "cultureGuides": 474,
+    "launchRatings": 19730
+  },
+  "files": {
+    "venuesSha256": "df04f70d41172036"
+  }
+}

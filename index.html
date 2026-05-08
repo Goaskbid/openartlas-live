@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>openARTlas V31 | Culture nearby</title>
+  <meta name="description" content="A location-first finder for free museums, exhibitions, master works, historic places, parks, viewpoints, stadiums, and secondary cultural venues.">
+  <meta name="theme-color" content="#f4efe4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="openARTlas">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/png" href="./public/assets/favicon.png">
+  <meta property="og:image" content="./public/assets/openartlas-logo-header.png">
+  <meta property="og:title" content="openARTlas V31">
+  <meta property="og:description" content="Rank free culture, artists, writers, scientists, history, open images, ratings, transit, maps, and ICS routes near you.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <img class="site-watermark" src="./public/assets/openartlas-logo-watermark.png" alt="" aria-hidden="true">
+  <img class="floating-logo floating-logo-a" src="./public/assets/openartlas-logo-watermark.png" alt="" aria-hidden="true">
+  <img class="floating-logo floating-logo-b" src="./public/assets/openartlas-logo-watermark.png" alt="" aria-hidden="true">
+  <img class="floating-logo floating-logo-c" src="./public/assets/openartlas-logo-watermark.png" alt="" aria-hidden="true">
+  <img class="floating-logo floating-logo-d" src="./public/assets/openartlas-logo-watermark.png" alt="" aria-hidden="true">
+  <header class="topbar">
+    <a class="brand logo-brand" href="#top" aria-label="openARTlas home">
+      <img src="./public/assets/openartlas-logo-header.png" alt="openARTlas.com. Art. History. Culture. Free.">
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#search">Search</a>
+      <a href="#curatorPanel">Curator</a>
+      <a href="#mapPanel">Map</a>
+      <a href="#adRail">Advertise</a>
+      <a href="#legal">Legal</a>
+    </nav>
+  </header>
+
+  <main id="top" class="app-shell">
+    <section id="locationPrompt" class="location-prompt" aria-label="Start from your location">
+      <div class="location-prompt-logo"><img src="./public/assets/openartlas-logo-watermark.png" alt="" aria-hidden="true"></div>
+      <div class="location-prompt-copy">
+        <span>Nearby mode</span>
+        <strong>Start from where you are.</strong>
+        <p>Tap Use my location. Your phone shows the browser permission sheet only after this tap. Some draft viewers block that sheet. Open the full page, then tap again. Nearby scan expands until at least one named culture stop appears.</p>
+      </div>
+      <div class="location-prompt-actions">
+        <button id="locationPromptUse" class="primary-button" type="button">Use my location</button>
+        <a id="openFullPage" class="ghost-button" href="./index.html" target="_blank" rel="noopener">Open full page</a><button id="locationPromptWorld" class="ghost-button" type="button">Not now</button>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        const STORE = "openartlasLocation";
+        function secure() { return Boolean(window.isSecureContext || ["localhost", "127.0.0.1", "::1"].includes(location.hostname)); }
+        function msg(text) {
+          const nodes = [document.getElementById("locationStatus"), document.getElementById("gateDiagnostic")].filter(Boolean);
+          for (const n of nodes) n.textContent = text;
+          const prompt = document.getElementById("locationPrompt");
+          if (prompt) prompt.classList.toggle("location-prompt-error", /HTTPS|blocked|denied|unavailable|not available/i.test(text));
+        }
+        function capture() {
+          if (window.OPENARTLAS_APP_READY) return;
+          if (!navigator.geolocation) { msg("This browser has no location service. Search by city."); return; }
+          if (!secure()) { msg("This preview cannot request location. Open the full page or deploy on HTTPS."); return; }
+          msg("Requesting browser location permission now.");
+          navigator.geolocation.getCurrentPosition(function (pos) {
+            const loc = { lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: pos.coords.accuracy || null, at: Date.now(), source: "preboot" };
+            try { sessionStorage.setItem(STORE, JSON.stringify(loc)); } catch (_) {}
+            window.OPENARTLAS_PREBOOT_LOCATION = loc;
+            msg("Location captured. Loading nearby culture.");
+            try { window.dispatchEvent(new CustomEvent("openartlas:preboot-location", { detail: loc })); } catch (_) {}
+          }, function (err) {
+            const text = err && err.code === 1 ? "Location permission denied. Enable it in browser settings or search by city." : "Location unavailable in this preview. Open the full page, try again, or search by city.";
+            msg(text);
+          }, { enableHighAccuracy: true, timeout: 14000, maximumAge: 300000 });
+        }
+        document.addEventListener("click", function (e) {
+          if (e.target && e.target.closest && e.target.closest("#locationPromptUse")) {
+            capture();
+          }
+        }, { capture: true });
+        window.openARTlasPrebootLocation = capture;
+      }());
+    </script>
+
+    <section id="adRail" class="ad-rail" aria-label="Sponsored culture window">
+      <div class="ad-copy">
+        <span>Culture sponsor</span>
+        <strong>One clean sponsor window.</strong>
+        <p>Central, responsive, rights checked, consent gated. Ready for museums, city passes, rail, hotels, cultural travel, and local partners.</p>
+      </div>
+      <div id="heroAdSlot" class="ad-slot" data-ad-slot="hero" data-format="leaderboard" aria-live="polite">
+        <span>Available</span>
+        <strong>Advertise on openARTlas</strong>
+        <p>Direct sponsors can fill this space after creative and rights approval. Programmatic vendors stay off until consent tooling is complete.</p>
+        <div class="ad-actions">
+          <a href="mailto:torsten.sauter@icloud.com?subject=openARTlas%20advertising%20slot">Book this slot</a>
+          <a href="./advertise.html">Advertise</a>
+          <button id="privacySettings" type="button">Privacy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="section-label">openARTlas.com</p>
+        <h1 id="heroTitle">Culture nearby.<br>Free first.</h1>
+        <p class="hero-text">Start with your location. If the first radius is empty, openARTlas widens the scan until it finds a named culture stop you can actually visit.</p>
+        <img class="hero-watermark" src="./public/assets/openartlas-logo-watermark.png" alt="" aria-hidden="true">
+        <div class="hero-search" role="search">
+          <label class="sr-only" for="query">Search openARTlas</label>
+          <input id="query" type="search" inputmode="search" autocomplete="off" placeholder="Try Dürer, Leonardo, Ai Weiwei, Hirst, Einstein, free events near me">
+          <button id="locateMe" class="primary-button" type="button">Start near me</button>
+        </div>
+        <div class="quick-row" aria-label="Example searches">
+          <button type="button" data-query="near me free art">Free now</button>
+          <button type="button" data-query="local gems near me">Local gems</button>
+          <button type="button" data-query="top 10 Picasso">Picasso</button>
+          <button type="button" data-query="Paul Klee Bern">Klee in Bern</button>
+        </div>
+      </div>
+      <aside id="mapPanel" class="hero-map" aria-label="Map preview">
+        <div class="map-frame"><div id="mapCanvas" class="map-canvas"></div></div>
+        <div class="map-caption"><span id="locationStatus">Location off. Tap Start near me.</span></div>
+      </aside>
+    </section>
+
+    <section class="control-panel" id="search" aria-label="Search and filters">
+      <div class="control-grid">
+        <label class="field"><span>Geography</span><select id="city"></select></label>
+        <label class="field"><span>From</span><input id="startDate" type="date"></label>
+        <label class="field"><span>To</span><input id="endDate" type="date"></label>
+        <label class="field"><span>Visitor</span><select id="audience"></select></label>
+        <label class="field"><span>Sort</span><select id="sortMode"><option value="smart">Smart</option><option value="nearby">Nearest</option><option value="free">Free first</option><option value="open">Open first</option><option value="prominence">Prominence</option></select></label>
+      </div>
+
+      <div id="nearby" class="nearby-line">
+        <label class="radius-field"><span>Radius</span><select id="radiusKm"><option value="1.5">1.5 km</option><option value="3">3 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option><option value="50">50 km</option></select></label>
+        <button id="liveSearchButton" class="ghost-button" type="button">Scan nearby</button>
+        <button id="clearLocation" class="ghost-button" type="button">Forget location</button>
+        <button id="resetButton" class="ghost-button" type="button">Reset</button>
+      </div>
+
+      <details class="filters">
+        <summary>Filters</summary>
+        <div class="toggle-row">
+          <label class="toggle"><input id="freeOnly" type="checkbox"><span>Free during stay</span></label>
+          <label class="toggle"><input id="openOnly" type="checkbox"><span>Open during stay</span></label>
+          <label class="toggle"><input id="nearOnly" type="checkbox"><span>Near me only</span></label>
+          <label class="toggle"><input id="secondaryOnly" type="checkbox"><span>Local gems only</span></label>
+          <label class="toggle"><input id="imageOnly" type="checkbox"><span>Image ready</span></label>
+          <label class="toggle"><input id="liveOnly" type="checkbox"><span>Live OSM only</span></label>
+        </div>
+        <div class="filter-block"><p>Type</p><div id="categoryFilters" class="chip-row" aria-label="Category filters"></div></div>
+        <div class="filter-block"><p>Era</p><div id="eraFilters" class="chip-row" aria-label="Era filters"></div></div>
+      </details>
+      <div id="categoryLegend" class="category-legend" aria-label="Venue category colour key"></div>
+    </section>
+
+    <section class="stats-strip" aria-label="Current result summary">
+      <div><strong id="resultCount">0</strong><span>matches</span></div>
+      <div><strong id="freeCount">0</strong><span>free</span></div>
+      <div><strong id="nearbyCount">0</strong><span>nearby</span></div>
+      <div><strong id="closedCount">0</strong><span>closed flags</span></div>
+      <div><strong id="cityCount">0</strong><span>cities</span></div>
+    </section>
+
+    <section id="curatorPanel" class="curator-card" aria-label="Curator AI">
+      <div class="section-head">
+        <div>
+          <p class="section-label">AI lens</p>
+          <h2>Three good stops.</h2>
+        </div>
+        <div class="curator-actions">
+          <label class="field curator-prompt"><span>Brief</span><input id="curatorPrompt" type="search" inputmode="search" autocomplete="off" placeholder="3 hours, free first, Picasso if possible"></label>
+          <button id="curatorAsk" class="primary-button" type="button">Ask</button>
+          <button id="curatorPlan" class="ghost-button" type="button">Build day</button>
+        </div>
+      </div>
+      <div id="curatorOutput" class="curator-output" aria-live="polite">
+        <article class="ai-brief"><span>Ready</span><strong>Search or start near me.</strong><p>The curator turns ranked results into a compact route.</p></article>
+      </div>
+    </section>
+
+    <section id="artistTrailPanel" class="artist-panel" aria-label="Culture trails">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Trails</p>
+          <h2>Names by place.</h2>
+        </div>
+        <button id="artistLiveButton" class="ghost-button" type="button">Live trail</button>
+      </div>
+      <p id="artistTrailSummary" class="artist-summary">Search Dürer, Leonardo, Ai Weiwei, Hirst, Shakespeare, Einstein, Curie, Napoleon, Churchill, Mozart, or free opera. Artists, writers, scientists, composers, and historical figures stay grouped behind one compact drawer.</p>
+      <details class="trail-picker">
+        <summary>Browse grouped names</summary>
+        <div id="artistTrailChips" class="artist-chips grouped" aria-label="Grouped culture trail searches"></div>
+      </details>
+      <div id="artistTrailList" class="artist-list"></div>
+    </section>
+
+    <section class="top-panel" aria-labelledby="topFreeTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Today</p>
+          <h2 id="topFreeTitle">Free first.</h2>
+        </div>
+        <button id="downloadAll" class="small-button" type="button">ICS</button>
+      </div>
+      <div id="topSpots" class="top-spots"></div>
+    </section>
+
+    <section class="results-head" aria-live="polite">
+      <div>
+        <p class="section-label">Ranked delivery</p>
+        <h2>Best matches.</h2>
+      </div>
+      <p class="results-note">Free, close, open, prominent, image-ready, and highly rated matches rise first.</p>
+    </section>
+    <section id="results" class="results" aria-label="Search results"></section>
+
+    <section class="scale-card" aria-label="Data depth">
+      <div>
+        <p class="section-label">Depth</p>
+        <strong>Fast first. Full atlas when needed.</strong>
+        <span id="scaleStatus">Named venues, galleries, churches, concert halls, opera houses, free public events, and full atlas records load first. Free access rises first.</span>
+      </div>
+      <div class="scale-actions">
+        <button id="loadMuseumIndex" class="ghost-button" type="button">Load full atlas</button>
+        <button id="cityLiveButton" class="ghost-button" type="button">Search selected city live</button>
+      </div>
+    </section>
+
+    <footer id="sources" class="footer">
+      <h2>Data and legal.</h2>
+      <div class="footer-grid">
+        <div><strong>Coverage</strong><p id="coverageText">Loading coverage.</p></div>
+        <div><strong>Last refresh</strong><p id="refreshStats">Refresh metadata loads here.</p></div>
+        <div><strong>Ratings</strong><p>openARTlas score combines launch prominence, source quality, and visitor ratings. Venues rank by score, distance, free access, and fit.</p></div>
+        <div><strong>Nearby discovery</strong><p>Browser location is optional. Live discovery sends an approximate coordinate and radius to OpenStreetMap Overpass only when you request nearby places.</p></div>
+        <div><strong>Refresh pipeline</strong><p>GitHub Actions refreshes sources, validates schema, enriches images, updates ratings, builds the standalone file, and deploys on schedule.</p></div>
+        <div><strong>Disclaimer</strong><p>Hours, ticket rules, closures, access rights, image licenses, and public transport may change. Verify every visit on the official venue site before travel.</p></div>
+        <div><strong>Privacy</strong><p>openARTlas has no account system. Location stays in this browser unless you choose live nearby search, transit, or external maps.</p></div>
+        <div><strong>Operator pages</strong><p><a href="./privacy.html">Privacy</a> · <a href="./disclaimer.html">Disclaimer</a> · <a href="./media-policy.html">Media policy</a> · <a href="./impressum.html">Impressum</a> · <a href="./advertise.html">Advertise</a></p></div>
+      </div>
+      <section id="legal" class="legal-panel" aria-label="Legal summary">
+        <article><span>Privacy</span><p>No account and no analytics in this build. Location starts only after your choice. Coordinates stay in session storage unless you click live nearby, transit, or an external map.</p></article>
+        <article><span>Cookie</span><p>The first party cookie <strong>oal_location_choice_v33</strong> stores only nearby or world mode for startup. It does not store coordinates.</p></article>
+        <article><span>Disclaimer</span><p>Opening hours, free windows, closures, exhibitions, artwork display status, public transport, and image rights can change. Verify the official venue source before travel.</p></article>
+        <article><span>Impressum</span><p>Operator details are published in the Impressum. Commercial, tax, and ad vendor details can be extended as needed.</p></article>
+      </section>
+    </footer>
+  </main>
+
+
+  <div id="locationGate" class="location-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+    <div class="gate-card">
+      <p class="section-label">Location choice</p>
+      <h2 id="gateTitle">Start nearby?</h2>
+      <p>Use your location to rank venues around you. You can also browse in world mode. openARTlas stores this choice in a small cookie.</p><p id="gateDiagnostic" class="gate-diagnostic">Location diagnostic loads here.</p>
+      <div class="gate-actions">
+        <button id="gateUseLocation" class="primary-button" type="button">Use my location</button>
+        <button id="gateWorldMode" class="ghost-button" type="button">Browse without location</button>
+      </div>
+      <small>Browser permission is separate. You can clear location anytime. See <a href="./privacy.html">Privacy</a>.</small>
+    </div>
+  </div>
+
+
+  <div id="privacyDock" class="privacy-dock" role="dialog" aria-live="polite" aria-label="Privacy choices" hidden>
+    <div>
+      <strong>Privacy choices</strong>
+      <p>Essential site storage keeps your startup choice. Ads and sponsor measurement stay off unless you allow them.</p>
+    </div>
+    <div class="privacy-actions">
+      <button id="consentEssential" class="ghost-button" type="button">Essential only</button>
+      <button id="consentAds" class="primary-button" type="button">Allow sponsor ads</button>
+    </div>
+  </div>
+
+
+  <div id="detailBackdrop" class="detail-backdrop" hidden></div>
+  <aside id="detailDrawer" class="detail-drawer" aria-label="Venue detail" aria-live="polite" hidden>
+    <button id="detailClose" class="detail-close" type="button" aria-label="Close venue details">Close</button>
+    <div id="detailContent" class="detail-content"></div>
+  </aside>
+
+  <nav class="mobile-tabbar" aria-label="Mobile actions">
+    <a href="#search">Search</a>
+    <button id="mobileCurator" type="button">Curator</button>
+    <a href="#mapPanel">Map</a>
+    <button id="mobileIcs" type="button">ICS</button>
+  </nav>
+  <button id="backTop" class="back-top" type="button" aria-label="Back to top">Top</button>
+  <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js" defer></script>
+  <script src="./public/data/runtime.generated.js"></script>
+  <script type="module" src="./src/main.js"></script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}</script>
+</body>
+</html>

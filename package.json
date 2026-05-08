@@ -1,0 +1,29 @@
+{
+  "name": "openartlas-launch-v34",
+  "version": "34.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "refresh": "node scripts/refresh-data.mjs",
+    "unesco:import": "node scripts/import-unesco.mjs",
+    "images:enrich": "node scripts/enrich-images.mjs",
+    "events:import": "node scripts/import-events.mjs",
+    "ratings:import": "node scripts/import-ratings.mjs",
+    "runtime:config": "node scripts/write-runtime-config.mjs",
+    "refresh:meta": "node scripts/write-refresh-meta.mjs",
+    "refresh:stats": "node scripts/write-refresh-meta.mjs",
+    "ai:curate": "node scripts/generate-ai-curation.mjs",
+    "test": "node scripts/test-search.mjs && node scripts/test-ratings-contract.mjs && node scripts/check-links.mjs",
+    "test:search": "node scripts/test-search.mjs",
+    "ratings:server:check": "node scripts/test-ratings-contract.mjs",
+    "build": "node scripts/build-standalone.mjs",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "postprocess": "node scripts/postprocess-data.mjs",
+    "links:check": "node scripts/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "Location-first culture planner with server ratings, openARTlas scoring, UNESCO World Heritage import, popular world-class tags, review links, deduped venues, richer venue cards, contact/social cards, grouped people trails, and evergreen deployment."
+}

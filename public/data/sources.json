@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "name": "Wikidata Query Service",
+      "role": "global venue discovery and entity facts",
+      "url": "https://query.wikidata.org/"
+    },
+    {
+      "name": "OpenStreetMap Overpass API",
+      "role": "live nearby discovery and geodata",
+      "url": "https://overpass-api.de/"
+    },
+    {
+      "name": "Wikimedia Commons API",
+      "role": "open image metadata and attribution",
+      "url": "https://commons.wikimedia.org/wiki/Commons:API"
+    },
+    {
+      "name": "Official venue websites",
+      "role": "admission, closure, exhibition, and reservation rules",
+      "url": "https://example.com/official-sites-vary"
+    },
+    {
+      "name": "GitHub Actions",
+      "role": "scheduled refresh and GitHub Pages deployment",
+      "url": "https://docs.github.com/en/actions"
+    }
+  ]
+}

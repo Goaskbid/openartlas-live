@@ -1,0 +1,11 @@
+name = "openartlas"
+pages_build_output_dir = "."
+compatibility_date = "2025-08-01"
+
+# Create the D1 database before launch, then replace database_id.
+# wrangler d1 create openartlas-ratings
+# wrangler d1 migrations apply openartlas-ratings
+[[d1_databases]]
+binding = "OPENARTLAS_DB"
+database_name = "openartlas-ratings"
+database_id = "replace-with-cloudflare-d1-database-id"

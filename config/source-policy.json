@@ -1,0 +1,9 @@
+{
+  "principles": [
+    "Prefer official venue pages for prices, free windows, closures, and exhibitions.",
+    "Use Wikidata and OSM for discovery, not as final price authority unless no official source exists.",
+    "Keep image attribution visible.",
+    "Use confidence scores when a rule comes from non-official or scraped sources.",
+    "Never modify images to conceal origin or attribution."
+  ]
+}

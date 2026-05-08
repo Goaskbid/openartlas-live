@@ -1,0 +1,3 @@
+# openARTlas.com ads.txt
+# No programmatic seller is active in this build.
+# Add an authorized seller line only after approval by an ad network or exchange.

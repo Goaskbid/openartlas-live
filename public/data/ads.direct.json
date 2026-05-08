@@ -1,0 +1,18 @@
+{
+  "version": "19.0.0",
+  "product": "openARTlas",
+  "policy": "Direct sold sponsor inventory only by default. Third party ad tags must stay disabled until a suitable CMP, vendor approval, and rights review are complete.",
+  "slots": {
+    "hero": {
+      "status": "available",
+      "label": "Culture sponsor window",
+      "contact": "torsten.sauter@icloud.com",
+      "sizes": ["320x100", "728x90", "970x250"],
+      "tracking": "none by default",
+      "notes": "Add active campaigns to placements.hero after written creative and rights approval."
+    }
+  },
+  "placements": {
+    "hero": []
+  }
+}
